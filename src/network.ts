@@ -31,7 +31,7 @@ import { Icon, type Stop } from './primitives'
     nav .stn span{min-width:0}
     nav .stn b{font:300 1.5rem/1.15 Lato}
     nav .stn small{font-size:1rem;line-height:1.3;margin-top:4px}
-    nav .hub i{font:400 1.5rem/1 Lato;background:var(--mark);border-color:var(--mark);color:var(--on)}
+    nav .hub i{font:400 1.5rem/1 Lato;background:var(--mark);border-color:var(--mark);color:white}
     nav .hub b{font-size:2rem}
     @container (min-width: 48rem){
       nav{grid-template-columns:1fr 1.15fr 1fr;column-gap:6%;}
