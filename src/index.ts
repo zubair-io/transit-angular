@@ -1,23 +1,6 @@
 import { Component, input, output, model } from '@angular/core'
-import { paths } from './icons'
-
-@Component({selector:'tr-icon',host:{'aria-hidden':'true'},template:
-  `<svg class="g" viewBox="0 0 24 24"><path [attr.d]="icons[name()] || icons['page']"/></svg>`})
-export class Icon {
-  readonly name = input.required<string>()
-  readonly icons = paths
-}
-
-export interface Stop {
-  id:string
-  label:string
-  detail?:string
-  icon?:string
-  attention?:boolean
-  current?:boolean
-  initial?:string
-  add?:boolean
-}
+import { Icon, type Stop } from './primitives'
+export { Icon, type Stop } from './primitives'
 
 @Component({selector:'tr-line',imports:[Icon],template:`
   <nav [attr.aria-label]="label()" [class]="compact()?'net':'lines'" [class.tight]="!compact() && stops().length>7">
@@ -78,3 +61,5 @@ export class Panel {
   heading=input.required<string>()
   detail=input('')
 }
+
+export { Network } from './network'
