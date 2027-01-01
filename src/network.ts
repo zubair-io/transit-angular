@@ -9,7 +9,7 @@ import { Icon, type Stop } from './primitives'
     <nav [style.--rows]="rows" [attr.aria-label]="label()" [class.solo]="stops().length===1">
       <svg aria-hidden="true"><path/><path class="active"/></svg>
       @for(stop of stops(); track stop.id; let first=$first; let left=$odd) {
-        <div [class.hub]="first" [class.left]="left">
+        <div [class.hub]="first" [class.west]="left">
           <button type="button" class="stn" [class.warn]="stop.attention"
             [attr.data-stop]="stop.id" (click)="choose.emit(stop.id)">
             <i aria-hidden="true">@if(stop.initial){ {{stop.initial}} } @else {<tr-icon [name]="stop.icon||'page'"/>}</i>
@@ -36,8 +36,8 @@ import { Icon, type Stop } from './primitives'
     @container (min-width: 48rem){
       nav{grid-template-columns:1fr 1.15fr 1fr;column-gap:6%;}
       div{grid-column:3}
-      .left{grid-column:1}
-      .left button{flex-direction:row-reverse;text-align:right}
+      .west{grid-column:1}
+      .west button{flex-direction:row-reverse;text-align:right}
       .hub{grid-area:1 / 2 / span var(--rows);align-self:center;text-align:center}
       nav{grid-auto-rows:auto}
       nav .stn{min-height:104px}
