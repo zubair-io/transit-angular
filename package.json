@@ -1,0 +1,10 @@
+{
+  "name": "@zubair-io/transit-angular",
+  "version": "0.1.0",
+  "private": true,
+  "type":"module",
+  "exports": {".":"./src/index.ts","./transit.css":"./transit.css"},
+  "peerDependencies":{"@angular/core":"^22.0.0","@angular/common":"^22.0.0"},
+  "scripts":{"test":"ngc -p tsconfig.json"},
+  "devDependencies":{"@angular/core":"22.3.4","@angular/common":"22.3.4","@angular/compiler":"22.3.4","@angular/compiler-cli":"22.3.4","typescript":"~6.0.0","rxjs":"^7.8.0"}
+}
