@@ -1,4 +1,4 @@
-import { Component, input, output, model } from '@angular/core'
+import { Component, ElementRef, effect, input, output, model, viewChild } from '@angular/core'
 import { Icon, type Stop } from './primitives'
 export { Icon, type Stop } from './primitives'
 
@@ -23,7 +23,7 @@ export class Line {
 @Component({selector:'tr-composer',imports:[Icon],template:`
   <form class="foot" (submit)="$event.preventDefault(); submit()">
     <div class="col">
-      <div class="hear"><tr-icon [name]="privateMode()?'lock':'chat'"/><span>{{audience()}}</span><ng-content/></div>
+      <div class="hear"><tr-icon [name]="privateMode()?'lock':'chat'"/><span>{{audience()}}</span><div class="hear-actions"><ng-content/></div></div>
       <div class="ln">
         <textarea #box rows="1" [attr.aria-label]="audience()" [placeholder]="hint()" [value]="draft()"
           (input)="draft.set(box.value); resize(box)" (keydown)="key($event)"></textarea>
@@ -32,12 +32,20 @@ export class Line {
     </div>
   </form>`})
 export class Composer {
+  private readonly box = viewChild<ElementRef<HTMLTextAreaElement>>('box')
   audience = input.required<string>()
   hint = input('Write a message')
   privateMode = input(true)
   disabled = input(false)
   draft = model('')
   send = output<string>()
+  constructor() {
+    effect(() => {
+      this.draft()
+      const box = this.box()?.nativeElement
+      if (box) requestAnimationFrame(() => { if (box.isConnected) this.resize(box) })
+    })
+  }
   resize(box:HTMLTextAreaElement) {
     box.style.height='auto'
     box.style.height=box.scrollHeight+'px'
